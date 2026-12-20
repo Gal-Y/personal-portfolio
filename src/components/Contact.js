@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
-import { motion } from 'framer-motion';
-import { FaCheckCircle, FaEnvelope, FaGithub, FaLinkedin, FaPaperPlane } from 'react-icons/fa';
+import { SocialLinks } from './Header';
+import { FaCheckCircle, FaPaperPlane } from 'react-icons/fa';
 
 const initialForm = {
   name: '',
@@ -52,7 +52,7 @@ const Contact = () => {
 
       const result = await response.json();
 
-      if (!response.ok || !result.success) {
+      if (!response.ok || ![true, 'true'].includes(result.success)) {
         throw new Error(result.message || 'The message could not be sent.');
       }
 
@@ -66,23 +66,15 @@ const Contact = () => {
   };
 
   return (
-    <div className="surface-card mx-auto w-full max-w-screen-lg rounded-3xl p-5 text-white sm:p-8">
-      <div className="text-left">
-        <p className="text-xs font-bold uppercase tracking-[0.12em] text-blue-300">Start a conversation</p>
-        <h1 className="mt-2 text-3xl font-bold sm:text-4xl">Contact</h1>
-        <p className="muted-text mt-3 max-w-2xl">
-          Have a role, project, cloud problem, or product idea in mind? Send the details here and they’ll go directly to my inbox.
-        </p>
-      </div>
-
-      <div className="contact-layout mt-8">
-        <motion.form
-          className="contact-form"
-          onSubmit={handleSubmit}
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.4, ease: 'easeOut' }}
-        >
+    <section className="page">
+      <h1>Get in touch</h1>
+      <div className="contact-layout">
+        <aside>
+          <p>Have a question about a project or a role in applied AI? I’d love to hear from you.</p>
+          <a className="text-link" href="mailto:galenyuan1@gmail.com">galenyuan1@gmail.com</a>
+          <SocialLinks />
+        </aside>
+        <form className="contact-form" onSubmit={handleSubmit}>
           <div className="contact-form__row">
             <label>
               <span>Name</span>
@@ -128,7 +120,7 @@ const Contact = () => {
               rows="7"
               value={form.message}
               onChange={handleChange}
-              placeholder="A little context helps — what are you building or looking for?"
+              placeholder="How can I help?"
               required
             />
           </label>
@@ -145,12 +137,12 @@ const Contact = () => {
           />
 
           <div className="contact-form__footer">
-            <button type="submit" disabled={status === 'submitting'}>
+            <button className="button primary" type="submit" disabled={status === 'submitting'}>
               {status === 'submitting' ? 'Sending…' : 'Send message'}
               <FaPaperPlane aria-hidden="true" />
             </button>
             <p>
-              Delivered securely through FormSubmit. No account or login is required for visitors.
+              This form uses FormSubmit.
             </p>
           </div>
 
@@ -160,42 +152,9 @@ const Contact = () => {
               <span>{feedback}</span>
             </div>
           )}
-        </motion.form>
-
-        <aside className="contact-aside">
-          <div>
-            <p className="contact-aside__label">Direct email</p>
-            <a href="mailto:galenyuan1@gmail.com" className="contact-aside__email">
-              <FaEnvelope aria-hidden="true" />
-              <span>
-                <small>Usually the fastest option</small>
-                galenyuan1@gmail.com
-              </span>
-            </a>
-          </div>
-
-          <div className="contact-aside__availability">
-            <span aria-hidden="true" />
-            <div>
-              <strong>Open to conversations</strong>
-              <p>Software engineering, solutions architecture, cloud, AI, healthcare interoperability, and product work.</p>
-            </div>
-          </div>
-
-          <div>
-            <p className="contact-aside__label">Elsewhere</p>
-            <div className="contact-aside__socials">
-              <a href="https://www.linkedin.com/in/galen-yuan/" target="_blank" rel="noopener noreferrer">
-                <FaLinkedin aria-hidden="true" /> LinkedIn
-              </a>
-              <a href="https://github.com/Gal-Y" target="_blank" rel="noopener noreferrer">
-                <FaGithub aria-hidden="true" /> GitHub
-              </a>
-            </div>
-          </div>
-        </aside>
+        </form>
       </div>
-    </div>
+    </section>
   );
 };
 

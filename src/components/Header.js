@@ -1,114 +1,53 @@
-import React from 'react';
-import { motion } from 'framer-motion';
-import { FaLinkedin, FaGithub, FaMapMarkerAlt, FaRegFileAlt, FaRegEnvelope, FaRegStar } from 'react-icons/fa';
-import { Link } from 'react-router-dom';
+import React, { useRef, useState } from 'react';
+import { Link, useLocation } from 'react-router-dom';
+import { FiDownload, FiMail, FiMenu, FiX } from 'react-icons/fi';
+import { FaGithub, FaLinkedin } from 'react-icons/fa';
+import portrait from '../assets/portrait.webp';
 
-const Header = () => {
-  return (
-    <motion.header
-      initial={{ opacity: 0, y: 14 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.45, ease: 'easeOut' }}
-      className="surface-card header-card relative overflow-hidden rounded-[1.85rem] p-5 text-white sm:p-6"
-    >
-      <div className="pointer-events-none absolute -right-16 -top-20 h-52 w-52 rounded-full bg-blue-500/20 blur-3xl" />
-      <div className="header-card__beam" aria-hidden="true" />
+export function SocialLinks() {
+  return <div className="social">
+    <a aria-label="GitHub" href="https://github.com/Gal-Y"><FaGithub /></a>
+    <a aria-label="LinkedIn" href="https://www.linkedin.com/in/galen-yuan/"><FaLinkedin /></a>
+    <a aria-label="Email Galen" href="mailto:galenyuan1@gmail.com"><FiMail /></a>
+  </div>;
+}
 
-      <div className="relative flex flex-col gap-6 xl:flex-row xl:items-center xl:justify-between">
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
-          <Link
-            to="/"
-            aria-label="Go to home"
-            className="profile-frame relative mx-auto block sm:mx-0"
-          >
-            <div className="profile-frame__glow absolute inset-0 rounded-2xl bg-gradient-to-br from-blue-400/80 to-blue-700/90 blur-[1px]" />
-            <div className="relative m-[2px] h-28 w-28 rounded-2xl bg-[#1b202d] p-[5px] sm:h-32 sm:w-32">
-              <img
-                src={require('../assets/profile.png')}
-                alt="Profile"
-                className="h-full w-full rounded-[0.95rem] object-cover"
-              />
-            </div>
-          </Link>
+export function Download() {
+  return <a className="button download" href="/cv.pdf?v=20261220" download="Galen-Yuan-Resume.pdf">
+    Résumé <FiDownload aria-hidden="true" />
+  </a>;
+}
 
-          <div className="text-center sm:text-left">
-            <h1 className="text-3xl font-extrabold tracking-tight text-white sm:text-[2.1rem]">Galen Yuan</h1>
-            <p className="mt-1 text-sm font-semibold text-blue-200 sm:text-base">
-              SWE Student | Aspiring Solutions Architect | Software Engineer
-            </p>
-            <span className="chip status-chip mt-3 inline-flex gap-2">
-              <span className="status-chip__pulse" aria-hidden="true" />
-              <FaRegStar className="text-[0.72rem] text-blue-300" /> Open to opportunities
-            </span>
-          </div>
-        </div>
+const links = [['/', 'Home'], ['/portfolio', 'Projects'], ['/resume', 'Experience'], ['/blog', 'Writing'], ['/contact', 'Contact']];
 
-        <div className="grid w-full gap-3 sm:grid-cols-2 xl:w-auto xl:min-w-[430px]">
-          <div className="surface-card-soft header-detail-card rounded-xl p-3 text-left">
-            <p className="flex items-center gap-2 text-[0.72rem] font-bold uppercase tracking-[0.08em] text-blue-200">
-              <FaRegEnvelope /> Email
-            </p>
-            <a
-              className="mt-1 block text-sm font-semibold text-[#ebf2ff] transition hover:text-blue-300"
-              href="mailto:galenyuan1@gmail.com"
-            >
-              galenyuan1@gmail.com
-            </a>
-          </div>
-
-          <div className="surface-card-soft header-detail-card rounded-xl p-3 text-left">
-            <p className="flex items-center gap-2 text-[0.72rem] font-bold uppercase tracking-[0.08em] text-blue-200">
-              <FaRegFileAlt /> CV
-            </p>
-            <a
-              href="/cv.pdf"
-              download="cv.pdf"
-              className="mt-1 inline-block text-sm font-semibold text-[#ebf2ff] transition hover:text-blue-300"
-            >
-              Download Resume
-            </a>
-          </div>
-
-          <div className="surface-card-soft header-detail-card rounded-xl p-3 text-left">
-            <p className="flex items-center gap-2 text-[0.72rem] font-bold uppercase tracking-[0.08em] text-blue-200">
-              <FaMapMarkerAlt /> Location
-            </p>
-            <p className="mt-1 text-sm font-semibold text-[#ebf2ff]">Sydney, Australia</p>
-          </div>
-
-          <div className="surface-card-soft header-detail-card rounded-xl p-3 text-left">
-            <p className="text-[0.72rem] font-bold uppercase tracking-[0.08em] text-blue-200">Status</p>
-            <p className="mt-1 text-sm font-semibold text-[#ebf2ff]">Available for SWE internships</p>
-          </div>
-        </div>
-
-        <div className="flex items-center justify-center gap-3 xl:justify-end">
-          <motion.a
-            href="https://www.linkedin.com/in/galen-yuan/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="icon-button"
-            aria-label="LinkedIn"
-            whileHover={{ y: -3, rotate: -3 }}
-            whileTap={{ scale: 0.92 }}
-          >
-            <FaLinkedin className="text-lg" />
-          </motion.a>
-          <motion.a
-            href="https://github.com/Gal-Y"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="icon-button"
-            aria-label="GitHub"
-            whileHover={{ y: -3, rotate: 3 }}
-            whileTap={{ scale: 0.92 }}
-          >
-            <FaGithub className="text-lg" />
-          </motion.a>
-        </div>
-      </div>
-    </motion.header>
-  );
-};
-
-export default Header;
+export default function Header() {
+  const { pathname } = useLocation();
+  const active = pathname.startsWith('/blog') ? '/blog' : pathname === '/about' ? '/' : pathname;
+  const [open, setOpen] = useState(false);
+  const toggle = useRef(null);
+  return <header className="masthead" onKeyDown={event => {
+    if (event.key === 'Escape' && open) {
+      setOpen(false);
+      toggle.current.focus();
+    }
+  }} onBlur={event => {
+    if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false);
+  }}>
+    <Link className="brand" to="/" onClick={() => setOpen(false)}>
+      <img src={portrait} alt="" width="42" height="42" />Galen Yuan
+    </Link>
+    <div className="tools">
+      <Download />
+      <button ref={toggle} className="menu" aria-label={open ? 'Close menu' : 'Open menu'}
+        aria-expanded={open} aria-controls="navigation" onClick={() => setOpen(!open)}>
+        {open ? <FiX /> : <FiMenu />}
+      </button>
+    </div>
+    <nav id="navigation" aria-label="Main" className={open ? 'open' : ''}>
+      {links.map(([path, label]) =>
+        <Link key={path} to={path} aria-current={active === path ? 'page' : undefined}
+          onClick={() => setOpen(false)}>{label}</Link>
+      )}
+    </nav>
+  </header>;
+}
