@@ -2,10 +2,24 @@ import ProjectImage from './ProjectImage';
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { FiArrowDown, FiArrowRight, FiArrowUpRight, FiMapPin } from 'react-icons/fi';
-import { LuBriefcaseBusiness, LuGraduationCap } from 'react-icons/lu';
+import { LuBriefcaseBusiness, LuGraduationCap, LuMusic2 } from 'react-icons/lu';
 import { SocialLinks } from './Header';
 import { featured } from '../data/projectData';
-import harbour from '../assets/harbour.webp';
+import Harbour from './Harbour';
+
+function Hobby({ name, children }) {
+  return <li className={name}>
+    <span className="hobby-detail" aria-hidden="true">
+      {name === 'piano' ? <><LuMusic2 /><LuMusic2 /></> :
+        <svg viewBox="0 0 44 38" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round">
+          {name === 'weights' && <path d="M8 25L13 5 M14 28L25 11 M20 32L34 25" />}
+          {name === 'basketball' && <path d="M7 9 Q24 -1 36 12 M14 13 Q26 8 33 17" />}
+          {name === 'gaming' && <path strokeLinejoin="round" d="M22 2L7 19H18L14 34L34 13H22Z" />}
+        </svg>}
+    </span>
+    {children}
+  </li>;
+}
 
 function SectionTitle({ title, to, label }) {
   return <div className="section-title">
@@ -32,7 +46,7 @@ export default function About() {
           <SocialLinks />
         </div>
       </div>
-      <img className="harbour" src={harbour} width="1536" height="1024" alt="Sydney Harbour sketched in ink beneath a golden sun" />
+      <Harbour />
     </section>
     <section id="work" className="home-section">
       <SectionTitle title="Selected work" to="/portfolio" label="All projects" />
@@ -41,7 +55,7 @@ export default function About() {
           <ProjectImage project={p} illustration />
           <div className="feature-text">
             <div className="kicker">{p.type}</div>
-            <h3>{p.title} <FiArrowUpRight /></h3>
+            <h3><span>{p.title}</span> <FiArrowUpRight /></h3>
             <p>{p.summary}</p>
           </div>
         </Link>)}
@@ -59,10 +73,10 @@ export default function About() {
     <section className="home-section personal" aria-labelledby="personal-title">
       <h2 id="personal-title">Beyond the keyboard</h2>
       <ul className="hobbies">
-        <li className="piano">Playing piano</li>
-        <li className="weights">Lifting weights</li>
-        <li className="basketball">Pickup basketball</li>
-        <li className="gaming">Gaming with friends</li>
+        <Hobby name="piano">Playing piano</Hobby>
+        <Hobby name="weights">Lifting weights</Hobby>
+        <Hobby name="basketball">Pickup basketball</Hobby>
+        <Hobby name="gaming">Gaming with friends</Hobby>
       </ul>
       <div className="personal-contact">
         <p>Happy to chat in English or Mandarin.</p>

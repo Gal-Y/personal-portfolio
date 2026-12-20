@@ -1,16 +1,28 @@
 import React, { useEffect, useState } from 'react';
-import { AnimatePresence, motion, useReducedMotion, useScroll, useSpring } from 'framer-motion';
+import { AnimatePresence, motion, useReducedMotion, useScroll } from 'framer-motion';
 import { FaArrowUp } from 'react-icons/fa';
+
+// Keep content visible when scripting, observation or animation is unavailable.
+export function usePageReveals(main, pathname) {
+  const reduced = useReducedMotion();
+  useEffect(() => {
+    if (reduced || !window.IntersectionObserver) return;
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('in-view');
+        observer.unobserve(entry.target);
+      });
+    }, { rootMargin: '0px 0px -24px 0px' });
+    main.current.querySelectorAll('.feature, .history > div, .hobbies li, .entries section, .note, .study h2')
+      .forEach(element => observer.observe(element));
+    return () => observer.disconnect();
+  }, [main, pathname, reduced]);
+}
 
 export const ScrollProgress = () => {
   const { scrollYProgress } = useScroll();
-  const scaleX = useSpring(scrollYProgress, {
-    stiffness: 160,
-    damping: 28,
-    restDelta: 0.001,
-  });
-
-  return <motion.div className="scroll-progress" style={{ scaleX }} aria-hidden="true" />;
+  return <motion.div className="scroll-progress" style={{ scaleX: scrollYProgress }} aria-hidden="true" />;
 };
 
 export const BackToTop = () => {
