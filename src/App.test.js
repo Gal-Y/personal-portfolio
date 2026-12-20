@@ -88,3 +88,20 @@ test('groups interests with a personal contact link', () => {
   ]);
   expect(personal.getByRole('link', { name: /get in touch/i })).toHaveAttribute('href', '/contact');
 });
+
+test('offers direct contact and confirms when the address is copied', async () => {
+  const original = Object.getOwnPropertyDescriptor(navigator, 'clipboard');
+  const writeText = jest.fn().mockResolvedValue();
+  Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText } });
+  try {
+    render(<Contact />);
+    const email = screen.getByRole('link', { name: 'galenyuan1@gmail.com' });
+    expect(email).toHaveAttribute('href', 'mailto:galenyuan1@gmail.com');
+    fireEvent.click(screen.getByRole('button', { name: 'Copy email address' }));
+    expect(writeText).toHaveBeenCalledWith('galenyuan1@gmail.com');
+    expect(await screen.findByText('Copied!')).toBeInTheDocument();
+  } finally {
+    if (original) Object.defineProperty(navigator, 'clipboard', original);
+    else delete navigator.clipboard;
+  }
+});
