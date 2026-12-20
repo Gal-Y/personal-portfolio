@@ -2,6 +2,7 @@ import React, { useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { FiDownload, FiMail, FiMenu, FiX } from 'react-icons/fi';
 import { FaGithub, FaLinkedin } from 'react-icons/fa';
+import { ActiveMark } from './PageMotion';
 import portrait from '../assets/portrait.webp';
 
 export function SocialLinks() {
@@ -46,7 +47,10 @@ export default function Header() {
     <nav id="navigation" aria-label="Main" className={open ? 'open' : ''}>
       {links.map(([path, label]) =>
         <Link key={path} to={path} aria-current={active === path ? 'page' : undefined}
-          onClick={() => setOpen(false)}>{label}</Link>
+          onClick={() => setOpen(false)}>
+          {label}
+          {active === path && <ActiveMark group="main-nav" />}
+        </Link>
       )}
     </nav>
   </header>;

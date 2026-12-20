@@ -29,7 +29,7 @@ export default function Resume() {
   return <section className="page experience">
     <h1>Experience</h1>
     <div className="entries">{roles.map(([company, title, dates, details]) =>
-      <section key={company}>
+      <section key={company} className="role">
         <div className="entry-heading"><h2>{company}</h2><span>{dates}</span></div>
         <strong>{title}</strong>
         <ul>{details.map(line => <li key={line}>{line}</li>)}</ul>
