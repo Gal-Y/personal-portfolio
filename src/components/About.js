@@ -56,10 +56,18 @@ export default function About() {
         <div><h3>Gartner</h3><p>Technology Advisory Sales Intern</p><span>2024 – 2025</span></div>
       </div>
     </section>
-    <section className="home-section personal">
-      <h2>Beyond the keyboard</h2>
-      <p>Outside work, I play piano, lift weights and try to get a game of pickup basketball in. I also speak English and Mandarin.</p>
-      <Link className="text-link" to="/contact">Get in touch <FiArrowRight /></Link>
+    <section className="home-section personal" aria-labelledby="personal-title">
+      <h2 id="personal-title">Beyond the keyboard</h2>
+      <ul className="hobbies">
+        <li className="piano">Playing piano</li>
+        <li className="weights">Lifting weights</li>
+        <li className="basketball">Pickup basketball</li>
+        <li className="gaming">Gaming with friends</li>
+      </ul>
+      <div className="personal-contact">
+        <p>Happy to chat in English or Mandarin.</p>
+        <Link className="text-link" to="/contact">Get in touch <FiArrowRight /></Link>
+      </div>
     </section>
   </>;
 }
