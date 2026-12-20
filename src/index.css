@@ -107,7 +107,20 @@ nav a[aria-current]::after, .tabs [aria-pressed=true]::after {
 .history > div + div, .entries section + section { border-top: 1px solid var(--line); }
 .history h3 { font-size: 24px; }
 .history span, .entry-heading span, .note time, .meta { color: var(--muted); font-size: 14px; }
-.personal p { font-size: 17px; max-width: 600px; margin: 16px 0; }
+.personal { padding-bottom: 28px; }
+.hobbies { display: grid; grid-template-columns: repeat(4, 1fr); list-style: none; padding: 0; margin: 22px 0 40px; }
+.hobbies li { display: grid; justify-items: center; gap: 8px; margin: 0; color: var(--ink); font: 510 clamp(18px, 2.3vw, 24px)/1.25 var(--serif); letter-spacing: -.02em; }
+.hobbies li::before {
+  content: '';
+  width: clamp(106px, 11vw, 144px);
+  aspect-ratio: 1;
+  background: url(./assets/hobbies.webp) no-repeat 0 0 / 200% 200%;
+  mix-blend-mode: multiply;
+}
+.hobbies .weights::before { background-position: 100% 0; }
+.hobbies .basketball::before { background-position: 0 100%; }
+.hobbies .gaming::before { background-position: 100% 100%; }
+.personal-contact { display: flex; align-items: center; justify-content: space-between; gap: 8px; border-top: 1px dashed var(--line); padding-top: 20px; }
 footer { border-top: 1px solid var(--line); font-size: 14px; padding: 26px 0 38px; }
 footer .social a { font-size: 19px; }
 .scroll-progress { position: fixed; top: 0; left: 0; right: 0; height: 3px; background: #daa131; transform-origin: 0; z-index: 5; }
@@ -175,6 +188,7 @@ input, textarea { background: #fffdf9; border: 1px solid #ad9d87; border-radius:
 .contact-form__feedback--error { color: #882819; }
 
 @media (max-width: 1050px) {
+  .back-to-top { display: none; }
   .wrap { width: 91%; }
   .hero { grid-template-columns: 52% 48%; }
   .projects { grid-template-columns: 1fr 1fr; }
@@ -238,9 +252,14 @@ input, textarea { background: #fffdf9; border: 1px solid #ad9d87; border-radius:
   .filters button { padding: 9px 12px; }
   .contact-layout { padding-top: 24px; }
   .contact-layout .text-link { margin: 8px 0; }
+  .hobbies { grid-template-columns: repeat(2, 1fr); row-gap: 24px; margin: 18px 0 28px; }
+  .hobbies li { gap: 6px; font-size: clamp(15px, 4.5vw, 21px); }
+  .hobbies li::before { width: clamp(92px, 27vw, 128px); }
+  .personal { padding-bottom: 18px; }
+  .personal h2 { font-size: clamp(27px, 8.5vw, 33px); }
+  .personal-contact { flex-wrap: wrap; gap: 2px 16px; font-size: 15px; }
   footer { padding: 20px 0 70px; }
   footer .social { gap: 4px; }
-  .back-to-top { display: none; }
 }
 @media (max-width: 390px) {
   .tools { gap: 3px; }

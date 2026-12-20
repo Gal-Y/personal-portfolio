@@ -79,3 +79,12 @@ test('filters projects without presenting private code as publicly accessible', 
   expect(within(codexlingo).getByRole('link', { name: /live demo/i })).toHaveAttribute('href', 'https://d2bu40u85ik2rw.cloudfront.net/');
   expect(within(codexlingo).queryByRole('link', { name: /source code/i })).not.toBeInTheDocument();
 });
+
+test('groups interests with a personal contact link', () => {
+  render(<MemoryRouter><About /></MemoryRouter>);
+  const personal = within(screen.getByRole('region', { name: 'Beyond the keyboard' }));
+  expect(personal.getAllByRole('listitem').map(item => item.textContent)).toEqual([
+    'Playing piano', 'Lifting weights', 'Pickup basketball', 'Gaming with friends',
+  ]);
+  expect(personal.getByRole('link', { name: /get in touch/i })).toHaveAttribute('href', '/contact');
+});
