@@ -67,7 +67,7 @@ nav a[aria-current]::after, .tabs [aria-pressed=true]::after {
 .text-link svg, .feature svg, .note svg { transition: transform .2s; }
 .text-link:hover svg { transform: translateX(3px); }
 .hero { display: grid; grid-template-columns: 49% 51%; align-items: center; padding: clamp(46px, 4.35vw, 64px) 0; }
-.intro { position: relative; z-index: 1; }
+.intro { position: relative; z-index: 1; container-type: inline-size; }
 .location { display: flex; gap: 7px; align-items: center; color: #6d553b; font-weight: 550; font-size: 15px; }
 .location svg { font-size: 17px; }
 .hero h1 { font-size: clamp(60px, 6.5vw, 89px); line-height: 1.12; letter-spacing: -.039em; word-spacing: .035em; font-weight: 490; margin: 22px 0 9px; }
@@ -75,7 +75,11 @@ nav a[aria-current]::after, .tabs [aria-pressed=true]::after {
 .hero em svg { position: absolute; bottom: -.015em; height: .18em; left: -.03em; width: 106%; color: #f2bc3f; z-index: -1; }
 .lead { text-wrap: balance; color: var(--ink); font-size: clamp(18px, 1.62vw, 22px); font-weight: 580; letter-spacing: -.029em; line-height: 1.4; }
 .summary { font-size: 18px; line-height: 1.65; }
-.hero .summary { max-width: 500px; margin: 12px 26px 0 0; font-size: clamp(16px, 1.28vw, 18px); }
+.background-facts { display: grid; gap: 9px; margin-top: 17px; padding: 0; list-style: none; font-size: clamp(14px, 4.1cqi, 17px); line-height: 1.45; }
+.background-facts li { display: flex; gap: 10px; align-items: center; margin: 0; }
+.background-facts svg { font-size: 1.18em; color: #805c2c; }
+@container (max-width: 470px) { .background-facts .major { display: none; } }
+@container (max-width: 328px) { .background-facts .degree { display: none; } }
 .hero-actions { margin-top: 29px; gap: 24px; }
 .hero-actions .social { position: relative; padding-left: 20px; }
 .hero-actions .social::before { content: ''; position: absolute; left: 0; height: 24px; border-left: 1px solid #cfc2ae; }
@@ -207,8 +211,8 @@ input, textarea { background: #fffdf9; border: 1px solid #ad9d87; border-radius:
   .download { font-size: 14px; gap: 7px; padding: 9px 12px; min-height: 40px; }
   .hero { display: flex; flex-direction: column; align-items: stretch; padding: 35px 0 16px; }
   .hero h1 { font-size: clamp(48px, 14.3vw, 78px); margin: 17px 0 9px; }
-  .lead { font-size: clamp(16px, 4.38vw, 22px); }
-  .hero .summary { margin: 10px 0 0; }
+  .lead { font-size: clamp(15px, 4.38vw, 22px); }
+  .background-facts { margin-top: 14px; }
   .location { font-size: 14px; }
   .hero-actions { margin-top: 22px; }
   .harbour { width: min(100%, 435px); margin: 6px auto 0; }
