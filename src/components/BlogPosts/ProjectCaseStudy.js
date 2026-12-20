@@ -4,6 +4,19 @@ import { Link } from 'react-router-dom';
 import { FiArrowLeft, FiArrowRight } from 'react-icons/fi';
 import { ProjectLinks } from '../Portfolio';
 
+function ChapterTitle({ number, children }) {
+  return <h2>
+    <span className="chapter-number" aria-hidden="true">
+      {number}
+      <svg viewBox="0 0 44 38">
+        <path d="M36 8C28 -2 1 5 3 22C4 40 43 35 41 16C40 4 22 1 11 9"
+          fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" pathLength="1" />
+      </svg>
+    </span>
+    {children}
+  </h2>;
+}
+
 export default function ProjectCaseStudy({ project }) {
   const { caseStudy: study } = project;
   return <article className="page study">
@@ -14,9 +27,9 @@ export default function ProjectCaseStudy({ project }) {
     <ProjectLinks project={project} />
     <ProjectImage project={project} alt={project.title + ' project overview'} />
     <p className="meta">{project.deploymentLabel} · {project.techStack.join(' · ')}</p>
-    <h2>The problem</h2><p>{study.problem}</p>
-    <h2>My approach</h2><p>{study.approach}</p>
-    <h2>{study.benchmark ? 'What the tests found' : 'How it works'}</h2>
+    <ChapterTitle number={1}>The problem</ChapterTitle><p>{study.problem}</p>
+    <ChapterTitle number={2}>My approach</ChapterTitle><p>{study.approach}</p>
+    <ChapterTitle number={3}>{study.benchmark ? 'What the tests found' : 'How it works'}</ChapterTitle>
     {study.benchmark ? <>
       <table>
         <caption>First run on 96 synthetic reports</caption>
@@ -27,7 +40,7 @@ export default function ProjectCaseStudy({ project }) {
       </table>
       <p>{study.outcomes[0]}</p>
     </> : <ul>{study.outcomes.map(item => <li key={item}>{item}</li>)}</ul>}
-    <h2>What I learned</h2><p>{study.reflection}</p>
+    <ChapterTitle number={4}>What I learned</ChapterTitle><p>{study.reflection}</p>
     <Link className="text-link" to="/portfolio">All projects <FiArrowRight /></Link>
   </article>;
 }

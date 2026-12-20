@@ -2,6 +2,14 @@ import React, { useEffect, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion, useScroll } from 'framer-motion';
 import { FaArrowUp } from 'react-icons/fa';
 
+export function ActiveMark({ group }) {
+  const reduced = useReducedMotion();
+  return <motion.span aria-hidden="true" className="active-mark"
+    layoutId={reduced ? undefined : group}
+    transition={{ duration: .28, ease: [.22, 1, .36, 1] }}
+  />;
+}
+
 // Keep content visible when scripting, observation or animation is unavailable.
 export function usePageReveals(main, pathname) {
   const reduced = useReducedMotion();
@@ -13,7 +21,7 @@ export function usePageReveals(main, pathname) {
         entry.target.classList.add('in-view');
         observer.unobserve(entry.target);
       });
-    }, { rootMargin: '0px 0px -24px 0px' });
+    }, { rootMargin: '0px 0px 12px 0px' });
     main.current.querySelectorAll('.feature, .history > div, .hobbies li, .entries section, .note, .study h2')
       .forEach(element => observer.observe(element));
     return () => observer.disconnect();

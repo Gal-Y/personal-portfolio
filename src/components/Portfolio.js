@@ -1,3 +1,4 @@
+import { ActiveMark } from './PageMotion';
 import ProjectImage from './ProjectImage';
 import React, { useState } from 'react';
 import { FiArrowUpRight, FiBookOpen, FiGithub } from 'react-icons/fi';
@@ -26,8 +27,8 @@ export default function Portfolio() {
   return <section className="page">
     <h1>Projects &amp; credentials</h1>
     <div className="tabs">
-      <button onClick={() => setShowProjects(true)} aria-pressed={showProjects}>Projects</button>
-      <button onClick={() => setShowProjects(false)} aria-pressed={!showProjects}>Certifications</button>
+      <button onClick={() => setShowProjects(true)} aria-pressed={showProjects}>Projects{showProjects && <ActiveMark group="portfolio-tabs" />}</button>
+      <button onClick={() => setShowProjects(false)} aria-pressed={!showProjects}>Certifications{!showProjects && <ActiveMark group="portfolio-tabs" />}</button>
     </div>
     {showProjects ? <>
       <div className="filters" role="group" aria-label="Filter projects">
@@ -35,7 +36,7 @@ export default function Portfolio() {
           onClick={() => setFilter(f.value)}>{f.label}</button>)}
         <small role="status">{filtered.length} {filtered.length === 1 ? 'project' : 'projects'}</small>
       </div>
-      <div className="projects">
+      <div className="projects" key={filter}>
         {filtered.map(p => <article className="project" key={p.slug}>
           <ProjectImage project={p} />
           <div className="project-body">
@@ -47,7 +48,13 @@ export default function Portfolio() {
           </div>
         </article>)}
       </div>
-    </> : <div className="entries">{credentials.map(([title, description]) =>
-      <section key={title}><h2>{title}</h2><p>{description}</p></section>)}</div>}
+    </> : <div className="entries credentials">{credentials.map(([title, description]) =>
+      <section key={title}>
+        <svg className="credential-seal" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="2">
+          <circle cx="16" cy="16" r="14" />
+          <path pathLength="1" d="M8 16l5 5L24 10" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+        <h2>{title}</h2><p>{description}</p>
+      </section>)}</div>}
   </section>;
 }
