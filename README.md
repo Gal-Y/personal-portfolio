@@ -48,4 +48,9 @@ The form includes:
 
 ## Deployment
 
-The repository's deployment branch is `master`. Pushing to `origin/master` updates the AWS-hosted portfolio through the existing repository integration.
+The live domain uses CloudFront with a private S3 origin. During the December 2026 release, pushing the same source to `master` and `Deployment` did not update the site. The release was published from the tested production build.
+
+1. Run the tests and build, then verify the output locally.
+2. Confirm the CloudFront aliases and S3 origin for the portfolio. Back up existing entry files before updating.
+3. Upload hashed static assets first, keeping earlier versions available to returning visitors. Upload public files such as the résumé with cache revalidation, then publish `index.html` last with caching disabled.
+4. Invalidate the distribution cache and verify both domains, deep links, and the PDF download.
