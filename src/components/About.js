@@ -2,6 +2,7 @@ import ProjectImage from './ProjectImage';
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { FiArrowDown, FiArrowRight, FiArrowUpRight, FiMapPin } from 'react-icons/fi';
+import { LuBriefcaseBusiness, LuGraduationCap } from 'react-icons/lu';
 import { SocialLinks } from './Header';
 import { featured } from '../data/projectData';
 import harbour from '../assets/harbour.webp';
@@ -22,7 +23,10 @@ export default function About() {
           <path fill="currentColor" d="M1 12Q79 -7 235 6L239 9Q133 4 8 16ZM25 15Q128 2 217 11Q139 7 25 15" />
         </svg></em>.</h1>
         <p className="lead">Software engineer focused on applied AI.</p>
-        <p className="summary">I’m a UNSW graduate in Software Engineering and Commerce. At AWS, I built an AI demo that turned lab reports into structured data. For my thesis, I tested what got lost in translation.</p>
+        <ul className="background-facts">
+          <li><LuGraduationCap aria-hidden="true" /><span>UNSW graduate<span className="degree"> in <span className="major">Software </span>Engineering &amp; Commerce</span></span></li>
+          <li><LuBriefcaseBusiness aria-hidden="true" />Former AWS Solutions Architect Intern</li>
+        </ul>
         <div className="hero-actions">
           <a className="button primary" href="#work">View my work <FiArrowDown /></a>
           <SocialLinks />
