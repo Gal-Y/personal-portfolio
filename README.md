@@ -6,24 +6,19 @@ Live site: [galen-yuan.com](https://www.galen-yuan.com/)
 
 ## What the site includes
 
-- Responsive card-based interface with Framer Motion page transitions.
-- Fourteen projects with verified deployment labels: live, not publicly deployed, deployment offline, or private.
-- Separate live-demo, source-code, and build-note actions so unavailable deployments are never presented as working links.
-- Project filters for live, non-live, and private work.
-- Case-study blog pages for the healthcare referral demo, HL7/FHIR thesis tool, GCP modernization case study, 3D portfolio, data engineering lab, AppTracker, and Contacts App.
-- Accessible contact form delivered through [FormSubmit](https://formsubmit.co/), with a direct email link as a fallback.
-- Reduced-motion support, keyboard focus states, responsive navigation, scroll progress, and back-to-top controls.
+- An illustrated home page featuring Health Lens, Codexlingo and Cloud Support Desk.
+- Experience, education, credentials and a downloadable one-page résumé.
+- Fifteen projects with filters for live demos, source-only projects and private work.
+- Fourteen engineering notes, including a breakdown of the Health Lens synthetic test results.
+- Keyboard navigation, reduced motion support, responsive layouts and a contact form with direct email fallback.
+
+Project information and article routes live in `src/data/projectData.js`. The first three entries feature on the home page. Preserve existing article paths when editing. When replacing `public/cv.pdf`, update the URL version in the header and HTML fallback to refresh previously cached copies.
 
 ## Tech stack
 
-- React 19
-- React Router
-- Tailwind CSS
-- Framer Motion
-- React Icons
-- Create React App
+React, React Router, CSS, locally bundled Newsreader and DM Sans fonts, Framer Motion, React Icons and Create React App.
 
-## Local development
+## Run locally
 
 ```bash
 npm install

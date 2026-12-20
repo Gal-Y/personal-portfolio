@@ -1,5 +1,6 @@
 import { fireEvent, render, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
+import About from './components/About';
 import Portfolio from './components/Portfolio';
 import Contact from './components/Contact';
 
@@ -13,10 +14,8 @@ test('renders the Charlie project in the portfolio grid', () => {
 
   expect(projectHeading).toBeInTheDocument();
   expect(projectCard).not.toBeNull();
-  expect(within(projectCard).getByRole('link', { name: /source code/i })).toHaveAttribute(
-    'href',
-    'https://github.com/shawn-wjh/SENG3011_W13A_Charlie'
-  );
+  expect(within(projectCard).queryByRole('link', { name: /source code/i })).not.toBeInTheDocument();
+  expect(within(projectCard).getByText('Private repository')).toBeInTheDocument();
   expect(within(projectCard).getByText('AWS CDK')).toBeInTheDocument();
 });
 
@@ -58,4 +57,25 @@ test('renders the contact form instead of the coming soon placeholder', () => {
   expect(screen.getByRole('textbox', { name: 'Message' })).toBeInTheDocument();
   expect(screen.getByRole('button', { name: /send message/i })).toBeInTheDocument();
   expect(screen.queryByText(/coming soon/i)).not.toBeInTheDocument();
+});
+
+test('introduces a graduate and links to the selected case studies', () => {
+  render(<MemoryRouter><About /></MemoryRouter>);
+  expect(screen.getByText(/UNSW graduate/)).toBeInTheDocument();
+  expect(screen.queryByText(/seeking internship/i)).not.toBeInTheDocument();
+  expect(screen.getByRole('link', { name: /health lens/i })).toHaveAttribute('href', '/blogPosts/projects/ai-capability-readiness');
+  expect(screen.getByRole('link', { name: /codexlingo/i })).toHaveAttribute('href', '/blogPosts/projects/codexlingo');
+});
+
+test('filters projects without presenting private code as publicly accessible', () => {
+  renderPortfolio();
+  fireEvent.click(screen.getByRole('button', { name: 'Private' }));
+  expect(screen.queryByRole('link', { name: /live demo|source code/i })).not.toBeInTheDocument();
+  fireEvent.click(screen.getByRole('button', { name: 'Source only' }));
+  expect(screen.getByRole('heading', { name: 'Cloud Support Desk' })).toBeInTheDocument();
+  expect(screen.queryByText('Private repository')).not.toBeInTheDocument();
+  fireEvent.click(screen.getByRole('button', { name: 'Live now' }));
+  const codexlingo = screen.getByRole('heading', { name: 'Codexlingo' }).closest('article');
+  expect(within(codexlingo).getByRole('link', { name: /live demo/i })).toHaveAttribute('href', 'https://d2bu40u85ik2rw.cloudfront.net/');
+  expect(within(codexlingo).queryByRole('link', { name: /source code/i })).not.toBeInTheDocument();
 });
