@@ -8,12 +8,13 @@ import Portfolio from './components/Portfolio';
 import Blog from './components/Blog';
 import Contact from './components/Contact';
 import ProjectCaseStudy from './components/BlogPosts/ProjectCaseStudy';
-import { BackToTop, ScrollProgress } from './components/PageMotion';
+import { BackToTop, ScrollProgress, usePageReveals } from './components/PageMotion';
 import { projects } from './data/projectData';
 
 function Pages() {
   const { pathname } = useLocation();
   const main = useRef(null);
+  usePageReveals(main, pathname);
 
   useEffect(() => {
     const title = main.current.querySelector('h1')?.textContent;

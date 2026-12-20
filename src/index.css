@@ -83,7 +83,8 @@ nav a[aria-current]::after, .tabs [aria-pressed=true]::after {
 .hero-actions { margin-top: 29px; gap: 24px; }
 .hero-actions .social { position: relative; padding-left: 20px; }
 .hero-actions .social::before { content: ''; position: absolute; left: 0; height: 24px; border-left: 1px solid #cfc2ae; }
-.harbour { width: 100%; height: auto; mix-blend-mode: multiply; }
+.harbour { width: 100%; position: relative; mix-blend-mode: multiply; }
+.harbour img { width: 100%; height: auto; }
 .home-section { border-top: 1px solid var(--line); padding: 38px 0 50px; scroll-margin-top: 12px; }
 .section-title { margin-bottom: 24px; }
 .section-title h2 { padding-top: 6px; }
@@ -374,12 +375,4 @@ main:has(.contact-layout) { display: grid; align-items: center; }
   .section-title .text-link { font-size: 13px; }
   .history h3 { font-size: 21px; }
   .history > div { column-gap: 4px; }
-}
-@media (prefers-reduced-motion: no-preference) {
-  html:has(#work:target) { scroll-behavior: smooth; }
-  main { animation: appear .24s ease-out; }
-  @keyframes appear { from { opacity: .4; transform: translateY(4px); } }
-}
-@media (prefers-reduced-motion: reduce) {
-  *, *::after, *::before { transition: none !important; }
 }
